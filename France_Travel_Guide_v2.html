@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>France Travel Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0D1B2A;
+    --gold: #C9A84C;
+    --gold-light: #F0D89A;
+    --cream: #FAF7F0;
+    --red: #8B1A1A;
+    --red-fr: #EF4135;
+    --blue: #1B3A6B;
+    --blue-light: #0055A4;
+    --text: #1a1a1a;
+    --muted: #5a5a5a;
+    --border: #D4C4A0;
+    --accent-rose: #C8506A;
+    --accent-green: #2D7A4F;
+  }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    font-size: 11pt;
+    line-height: 1.65;
+  }
+
+  /* ===== PAGE SYSTEM ===== */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto;
+    background: white;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+  }
+
+  @media print {
+    body { background: white; }
+    .page { margin: 0; box-shadow: none; page-break-after: always; }
+    .no-print { display: none; }
+  }
+
+  @media screen {
+    body { padding: 20px; }
+    .page { margin: 0 auto 30px; box-shadow: 0 4px 40px rgba(0,0,0,0.15); }
+  }
+
+  /* ===== DECORATIVE ELEMENTS ===== */
+  .fleur { font-size: 22px; color: var(--gold); }
+  .divider-gold {
+    border: none;
+    border-top: 1.5px solid var(--gold);
+    margin: 10px 0;
+  }
+  .divider-thin {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    margin: 8px 0;
+  }
+
+  /* ===== COVER PAGE ===== */
+  .cover {
+    background: var(--navy);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .cover-top-stripe {
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(90deg, var(--red-fr) 33.3%, white 33.3%, white 66.6%, var(--blue-light) 66.6%);
+  }
+
+  .cover-bottom-stripe {
+    width: 100%;
+    height: 10px;
+    background: linear-gradient(90deg, var(--red-fr) 33.3%, white 33.3%, white 66.6%, var(--blue-light) 66.6%);
+    margin-top: auto;
+  }
+
+  /* Decorative diagonal band on cover */
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 40px,
+      rgba(201,168,76,0.03) 40px,
+      rgba(201,168,76,0.03) 80px
+    );
+    pointer-events: none;
+  }
+
+  .cover-inner {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 50px;
+    text-align: center;
+  }
+
+  .cover-label {
+    font-family: 'Lato', sans-serif;
+    font-size: 10pt;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 10px;
+  }
+
+  .cover-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 52pt;
+    font-weight: 700;
+    color: white;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+
+  .cover-subtitle {
+    font-family: 'Playfair Display', serif;
+    font-size: 22pt;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 30px;
+  }
+
+  .cover-ornament {
+    width: 120px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto 30px;
+    position: relative;
+  }
+  .cover-ornament::before, .cover-ornament::after {
+    content: '◆';
+    position: absolute;
+    top: -8px;
+    color: var(--gold);
+    font-size: 10px;
+  }
+  .cover-ornament::before { left: -15px; }
+  .cover-ornament::after { right: -15px; }
+
+  .cover-desc {
+    font-size: 11pt;
+    color: #ccc;
+    max-width: 320px;
+    line-height: 1.8;
+    margin-bottom: 40px;
+  }
+
+  .cover-authors-box {
+    border: 1px solid rgba(201,168,76,0.5);
+    padding: 18px 30px;
+    background: rgba(201,168,76,0.08);
+    width: 100%;
+    max-width: 400px;
+  }
+
+  .cover-authors-title {
+    font-size: 8pt;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 12px;
+  }
+
+  .cover-author-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 5px 0;
+    border-bottom: 0.5px solid rgba(201,168,76,0.2);
+  }
+  .cover-author-row:last-child { border-bottom: none; }
+
+  .cover-author-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 11pt;
+    color: white;
+    font-weight: 400;
+  }
+
+  .cover-author-role {
+    font-size: 8pt;
+    color: var(--gold-light);
+    letter-spacing: 1px;
+  }
+
+  .cover-group {
+    margin-top: 20px;
+    font-size: 9pt;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+  }
+
+  /* ===== SECTION PAGES ===== */
+  .page-header {
+    background: linear-gradient(135deg, #0D1B2A 0%, #1B3A6B 100%);
+    padding: 20px 35px 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .page-header::after {
+    content: '✦';
+    position: absolute;
+    right: 80px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 60px;
+    color: rgba(201,168,76,0.06);
+    pointer-events: none;
+  }
+
+  .page-header-stripe {
+    width: 4px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--red-fr), var(--gold));
+    flex-shrink: 0;
+  }
+
+  .page-header-content { flex: 1; }
+
+  .page-section-label {
+    font-size: 7.5pt;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+
+  .page-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20pt;
+    font-weight: 700;
+    color: white;
+    line-height: 1.1;
+  }
+
+  .page-author-tag {
+    font-size: 8pt;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 1px;
+    margin-top: 2px;
+  }
+
+  .page-flag {
+    display: flex;
+    gap: 3px;
+    flex-shrink: 0;
+  }
+  .flag-stripe {
+    width: 12px;
+    height: 36px;
+    border-radius: 1px;
+  }
+
+  /* ===== CONTENT AREA ===== */
+  .content {
+    padding: 22px 35px 20px;
+  }
+
+  /* ===== TWO-COLUMN ===== */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .three-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  /* ===== SECTION HEADINGS ===== */
+  .section-h {
+    font-family: 'Playfair Display', serif;
+    font-size: 13.5pt;
+    font-weight: 700;
+    color: var(--navy);
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    margin-top: 16px;
+    position: relative;
+    padding-left: 12px;
+  }
+
+  .section-h::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 2px;
+    bottom: 2px;
+    width: 4px;
+    background: linear-gradient(to bottom, var(--red-fr), var(--gold));
+    border-radius: 2px;
+  }
+
+  .section-h::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(to right, var(--gold), transparent);
+  }
+
+  .section-h:first-child { margin-top: 0; }
+
+  .sub-h {
+    font-family: 'Playfair Display', serif;
+    font-size: 11.5pt;
+    font-weight: 600;
+    color: var(--blue);
+    margin-bottom: 5px;
+    margin-top: 12px;
+  }
+
+  p { margin-bottom: 6px; font-size: 9.5pt; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: linear-gradient(to bottom right, #FAFAF7, #F5F0E8);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-top: 2px solid rgba(201,168,76,0.3);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    border-radius: 0 3px 3px 0;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 10.5pt;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 3px;
+  }
+
+  .card-text { font-size: 8.5pt; color: var(--muted); }
+
+  /* ===== EMERGENCY BOX ===== */
+  .emergency-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .emergency-item {
+    background: var(--navy);
+    color: white;
+    padding: 8px 10px;
+    text-align: center;
+  }
+
+  .emergency-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 20pt;
+    font-weight: 700;
+    color: var(--gold);
+    display: block;
+    line-height: 1;
+  }
+
+  .emergency-label { font-size: 7.5pt; color: rgba(255,255,255,0.7); }
+
+  /* ===== PHRASE TABLE ===== */
+  .phrase-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    margin-bottom: 10px;
+  }
+
+  .phrase-table th {
+    background: var(--navy);
+    color: var(--gold);
+    padding: 5px 8px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 8pt;
+    letter-spacing: 1px;
+  }
+
+  .phrase-table td {
+    padding: 5px 8px;
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: top;
+  }
+
+  .phrase-table tr:nth-child(even) td { background: #F7F3EA; }
+
+  .phrase-fr { font-style: italic; color: var(--blue); }
+
+  /* ===== TRANSPORT TABLE ===== */
+  .transport-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 8.5pt;
+    margin-bottom: 10px;
+  }
+
+  .transport-table th {
+    background: var(--blue);
+    color: white;
+    padding: 5px 8px;
+    text-align: left;
+    font-size: 8pt;
+  }
+
+  .transport-table td {
+    padding: 5px 8px;
+    border-bottom: 0.5px solid #ddd;
+  }
+
+  .transport-table tr:nth-child(even) td { background: #F0F4FA; }
+
+  /* ===== TIP BOX ===== */
+  .tip-box {
+    background: #FDF8EC;
+    border: 1px solid var(--gold);
+    padding: 10px 14px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .tip-box::before {
+    content: '★';
+    position: absolute;
+    top: -8px;
+    left: 12px;
+    background: white;
+    padding: 0 4px;
+    color: var(--gold);
+    font-size: 12px;
+  }
+
+  .tip-box p { font-size: 8.5pt; margin-bottom: 4px; }
+  .tip-box p:last-child { margin-bottom: 0; }
+
+  /* ===== INFO BOX ===== */
+  .info-box {
+    background: #EEF3FA;
+    border-left: 3px solid var(--blue-light);
+    padding: 10px 14px;
+    margin-bottom: 10px;
+  }
+
+  .info-box-title {
+    font-size: 9pt;
+    font-weight: 700;
+    color: var(--blue);
+    margin-bottom: 4px;
+  }
+
+  .info-box p { font-size: 8.5pt; }
+
+  /* ===== NUMBERED LIST ===== */
+  ol.styled, ul.styled {
+    padding-left: 0;
+    list-style: none;
+  }
+
+  ol.styled li, ul.styled li {
+    padding: 4px 0 4px 20px;
+    font-size: 8.5pt;
+    border-bottom: 0.5px solid #eee;
+    position: relative;
+  }
+
+  ol.styled { counter-reset: item; }
+  ol.styled li::before {
+    counter-increment: item;
+    content: counter(item);
+    position: absolute;
+    left: 0;
+    top: 4px;
+    background: var(--gold);
+    color: white;
+    width: 14px;
+    height: 14px;
+    font-size: 7.5pt;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+
+  ul.styled li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    top: 4px;
+    color: var(--gold);
+    font-size: 8pt;
+  }
+
+  /* ===== MONUMENT ROW ===== */
+  .monument-item {
+    display: flex;
+    gap: 10px;
+    padding: 8px 0;
+    border-bottom: 0.5px solid var(--border);
+  }
+
+  .monument-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold);
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .monument-info {}
+  .monument-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 10pt;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 2px;
+  }
+  .monument-desc { font-size: 8pt; color: var(--muted); }
+
+  /* ===== PAGE FOOTER ===== */
+  .page-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 22px;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 35px;
+  }
+
+  .footer-text {
+    font-size: 7pt;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+
+  .footer-flag {
+    display: flex;
+    gap: 2px;
+  }
+  .footer-flag-stripe {
+    width: 8px;
+    height: 10px;
+  }
+
+  /* ===== HOTEL CARD ===== */
+  .hotel-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+  }
+
+  .hotel-stars { color: var(--gold); font-size: 9pt; }
+
+  .hotel-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 10.5pt;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  /* ===== MAP PLACEHOLDER ===== */
+  .map-placeholder {
+    background: #EDF2F9;
+    border: 1px solid #BDD0E8;
+    padding: 16px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .map-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 12pt;
+    color: var(--blue);
+    margin-bottom: 8px;
+  }
+
+  /* ===== HISTORICAL TIMELINE ===== */
+  .timeline-wrap {
+    position: relative;
+    padding-left: 14px;
+    border-left: 2px solid var(--gold);
+    margin-bottom: 4px;
+  }
+
+  .timeline-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 9px;
+    position: relative;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -18px;
+    top: 6px;
+    width: 8px;
+    height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 0 0 1px var(--gold);
+  }
+
+  .timeline-year {
+    min-width: 44px;
+    background: linear-gradient(135deg, var(--navy), var(--blue));
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 8.5pt;
+    font-weight: 700;
+    padding: 3px 5px;
+    text-align: center;
+    height: fit-content;
+    border-radius: 2px;
+  }
+
+  .timeline-text { font-size: 8.5pt; }
+
+  /* Era badges */
+  .era-badge {
+    display: inline-block;
+    font-size: 7pt;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 1px 6px;
+    border-radius: 10px;
+    margin-bottom: 3px;
+  }
+  .era-ancient { background: #F0E8D0; color: #7A5C1A; }
+  .era-medieval { background: #E8EDF8; color: #1B3A6B; }
+  .era-modern { background: #F0E0E3; color: #8B1A1A; }
+  .era-contemporary { background: #E0F0E8; color: #1A6B3A; }
+
+  /* ===== USEFUL TIPS ===== */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .tip-item {
+    background: #F5F9F0;
+    border: 1px solid #B5D68A;
+    border-left: 3px solid #4A8B1A;
+    padding: 8px 10px;
+    font-size: 8.5pt;
+  }
+
+  .tip-item-title {
+    font-weight: 700;
+    color: #2F6012;
+    font-size: 8.5pt;
+    margin-bottom: 3px;
+  }
+
+  /* ===== FARE BADGE ===== */
+  .fare-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 7.5pt;
+    font-weight: 700;
+    padding: 2px 7px;
+    margin-left: 6px;
+  }
+
+  /* ===== MODISMS GRID ===== */
+  .modism-card {
+    background: var(--navy);
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    color: white;
+  }
+  .modism-phrase {
+    font-family: 'Playfair Display', serif;
+    font-size: 12pt;
+    font-style: italic;
+    color: var(--gold);
+    margin-bottom: 3px;
+  }
+  .modism-meaning { font-size: 8.5pt; color: rgba(255,255,255,0.8); }
+
+  /* ===== GASTRONOMY FOOD GRID ===== */
+  .food-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  /* ===== SEASON GRID ===== */
+  .season-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 12px;
+  }
+
+</style>
+</head>
+<body>
+
+<!-- ====================================================
+     PAGE 1: COVER
+     ==================================================== -->
+<div class="page cover">
+  <div class="cover-top-stripe"></div>
+
+  <div class="cover-inner">
+    <div class="cover-label">Your Complete Traveler's Companion</div>
+
+    <div class="cover-title">FRANCE</div>
+    <div class="cover-subtitle">Travel Guide</div>
+
+    <div class="cover-ornament"></div>
+
+    <p class="cover-desc">
+      From the grandeur of Paris to the lavender fields of Provence —
+      everything you need for an unforgettable journey through <em>La Belle France</em>.
+    </p>
+
+    <div class="cover-authors-box">
+      <div class="cover-authors-title">Authors — Group 3</div>
+
+      <div class="cover-author-row">
+        <span class="cover-author-name">Romina</span>
+        <span class="cover-author-role">Historical Information</span>
+      </div>
+      <div class="cover-author-row">
+        <span class="cover-author-name">Aylin</span>
+        <span class="cover-author-role">Places of Interest &amp; Transport</span>
+      </div>
+      <div class="cover-author-row">
+        <span class="cover-author-name">Sofía</span>
+        <span class="cover-author-role">Practical Services &amp; Key Phrases</span>
+      </div>
+      <div class="cover-author-row">
+        <span class="cover-author-name">Dalia</span>
+        <span class="cover-author-role">Maps, Plans &amp; Useful Tips</span>
+      </div>
+    </div>
+
+    <div class="cover-group">English for Tourism · Semester Project 2025</div>
+  </div>
+
+  <div class="cover-bottom-stripe"></div>
+</div>
+
+
+<!-- ====================================================
+     PAGE 2: HISTORICAL INFORMATION (Romina) +
+             PLACES OF INTEREST — MONUMENTS & MUSEUMS (Aylin)
+     ==================================================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-stripe"></div>
+    <div class="page-header-content">
+      <div class="page-section-label">Section 1 · Romina &amp; Aylin</div>
+      <div class="page-title">History &amp; Places of Interest</div>
+      <div class="page-author-tag">Romina — Historical Information &nbsp;|&nbsp; Aylin — Points of Interest</div>
+    </div>
+    <div class="page-flag">
+      <div class="flag-stripe" style="background:#0055A4;"></div>
+      <div class="flag-stripe" style="background:white;border-top:0.5px solid #ccc;border-bottom:0.5px solid #ccc;"></div>
+      <div class="flag-stripe" style="background:#EF4135;"></div>
+    </div>
+  </div>
+
+  <div class="content" style="padding-bottom: 30px;">
+    <div class="two-col">
+
+      <!-- LEFT: Historical Info (Romina) -->
+      <div>
+        <div class="section-h">A Brief History of France</div>
+
+        <p style="font-size:8.5pt;margin-bottom:10px;color:var(--muted);font-style:italic;">From ancient tribes to a global republic — France's story spans over two millennia of empire, revolution, and renaissance.</p>
+
+        <!-- Era label -->
+        <div style="margin-bottom:4px;"><span class="era-badge era-ancient">⚔ Ancient Era</span></div>
+        <div class="timeline-wrap">
+          <div class="timeline-item">
+            <div class="timeline-year">600 BC</div>
+            <div class="timeline-text"><strong>Greek & Celtic Roots:</strong> Greek merchants founded Massalia (modern Marseille), while Celtic Gauls settled the interior. These early civilizations laid the cultural and trade foundations of what would become France.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">51 BC</div>
+            <div class="timeline-text"><strong>Roman Gaul:</strong> Julius Caesar completes the conquest of Gaul after years of war. Latin language, Roman law, road networks, and aqueducts are introduced, forever shaping French culture and architecture.</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:4px;margin-top:6px;"><span class="era-badge era-medieval">⚜ Medieval Era</span></div>
+        <div class="timeline-wrap">
+          <div class="timeline-item">
+            <div class="timeline-year">486</div>
+            <div class="timeline-text"><strong>The Frankish Kingdom:</strong> Clovis I unites Frankish tribes and converts to Christianity, establishing the Merovingian dynasty — the first recognized Kingdom of France.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">768</div>
+            <div class="timeline-text"><strong>Charlemagne's Empire:</strong> Charlemagne unites much of Western Europe and is crowned Emperor of the Romans in 800 AD, making France the cultural and political heart of the continent.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1337</div>
+            <div class="timeline-text"><strong>Hundred Years' War:</strong> A prolonged conflict between France and England. <em>Joan of Arc</em> — a teenage peasant girl with a divine vision — rallies French forces at Orléans (1429), becoming France's greatest national heroine before her execution in 1431.</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:4px;margin-top:6px;"><span class="era-badge era-modern">🌹 Early Modern Era</span></div>
+        <div class="timeline-wrap">
+          <div class="timeline-item">
+            <div class="timeline-year">1643</div>
+            <div class="timeline-text"><strong>Louis XIV — The Sun King:</strong> Moving his court to the Palace of Versailles, he declared <em>"L'état, c'est moi"</em> ("I am the State"). Under his 72-year reign, France became Europe's dominant political and cultural power, with French spoken in royal courts worldwide.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1789</div>
+            <div class="timeline-text"><strong>The French Revolution:</strong> The storming of the Bastille on July 14th ignited one of history's most transformative upheavals. The monarchy was abolished, and the ideals of <em>Liberté, Égalité, Fraternité</em> spread across the globe, inspiring modern democracy.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1804</div>
+            <div class="timeline-text"><strong>Napoleon Bonaparte:</strong> Crowning himself Emperor, Napoleon reshaped Europe through military genius and the Napoleonic Code — a civil law framework that underpins legal systems in over 40 countries today.</div>
+          </div>
+        </div>
+
+        <div style="margin-bottom:4px;margin-top:6px;"><span class="era-badge era-contemporary">🗼 Contemporary France</span></div>
+        <div class="timeline-wrap">
+          <div class="timeline-item">
+            <div class="timeline-year">1889</div>
+            <div class="timeline-text"><strong>The Eiffel Tower:</strong> Built as a temporary exhibit for the World's Fair, it became the world's most visited monument — a symbol of French innovation and elegance for over a century.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1944</div>
+            <div class="timeline-text"><strong>Liberation of Paris:</strong> After four years of Nazi occupation, Allied forces and the French Resistance liberated Paris on August 25th. General de Gaulle's triumphant march down the Champs-Élysées remains one of history's most iconic moments.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">1958</div>
+            <div class="timeline-text"><strong>The Fifth Republic:</strong> Charles de Gaulle establishes the modern French Republic with its current constitution — the democratic framework that governs France to this day.</div>
+          </div>
+        </div>
+
+        <div class="tip-box" style="margin-top:12px;">
+          <p><strong>🏛 UNESCO Heritage:</strong> France holds more UNESCO World Heritage Sites than any other country in Europe. Its contributions to art, cuisine, philosophy, cinema, and fashion continue to define global culture across every century.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Places of Interest (Aylin) -->
+      <div>
+        <div class="section-h">Must-See Monuments</div>
+
+        <div class="monument-item">
+          <div class="monument-icon">🗼</div>
+          <div class="monument-info">
+            <div class="monument-name">Eiffel Tower</div>
+            <div class="monument-desc">Built in 1889 by Gustave Eiffel for the Paris World's Fair. Standing 330 m tall, it is France's most iconic landmark and welcomes millions of visitors every year.</div>
+          </div>
+        </div>
+
+        <div class="monument-item">
+          <div class="monument-icon">🏛</div>
+          <div class="monument-info">
+            <div class="monument-name">Arc de Triomphe</div>
+            <div class="monument-desc">Commissioned by Napoleon in 1806 to honor soldiers of the Napoleonic Wars. Located on Place Charles de Gaulle, it houses the Tomb of the Unknown Soldier.</div>
+          </div>
+        </div>
+
+        <div class="monument-item">
+          <div class="monument-icon">👑</div>
+          <div class="monument-info">
+            <div class="monument-name">Palace of Versailles</div>
+            <div class="monument-desc">Official residence of the French monarchy under Louis XIV. One of Europe's most luxurious palaces, celebrated for its architecture and vast gardens.</div>
+          </div>
+        </div>
+
+        <div class="section-h" style="margin-top:14px;">Most Important Museums</div>
+
+        <div class="card">
+          <div class="card-title">The Louvre Museum</div>
+          <div class="card-text">The world's most visited museum, originally a fortress and later a royal palace. Houses over 35,000 works of art including the <em>Mona Lisa</em> and the <em>Venus de Milo</em>.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Musée d'Orsay</div>
+          <div class="card-text">Housed in a former 19th-century railway station. Specializes in Impressionist and Post-Impressionist art with masterpieces by Monet, Van Gogh, Degas, and Renoir.</div>
+        </div>
+
+        <div class="section-h" style="margin-top:14px;">Parks &amp; Natural Spaces</div>
+
+        <div class="monument-item">
+          <div class="monument-icon" style="font-size:11px; background:#2D6A1A;">🌳</div>
+          <div class="monument-info">
+            <div class="monument-name">Luxembourg Gardens</div>
+            <div class="monument-desc">Created in the 17th century — one of Paris's most beloved parks, featuring fountains, sculptures, and open green spaces for relaxation.</div>
+          </div>
+        </div>
+
+        <div class="monument-item">
+          <div class="monument-icon" style="font-size:11px; background:#1A4D6A;">⛰</div>
+          <div class="monument-info">
+            <div class="monument-name">Pyrenees National Park</div>
+            <div class="monument-desc">On the France–Spain border, this park protects mountains, lakes, bears, and eagles. A top destination for hiking and eco-tourism.</div>
+          </div>
+        </div>
+
+        <div class="monument-item">
+          <div class="monument-icon" style="font-size:11px; background:#5A3A8B;">🏺</div>
+          <div class="monument-info">
+            <div class="monument-name">Arena of Nîmes &amp; Lascaux Cave</div>
+            <div class="monument-desc">A Roman amphitheater (1st century) still used today, plus prehistoric cave paintings dating back 17,000 years — among the world's greatest archaeological treasures.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-text">FRANCE TRAVEL GUIDE · GROUP 3</span>
+    <div class="footer-flag">
+      <div class="footer-flag-stripe" style="background:#0055A4;"></div>
+      <div class="footer-flag-stripe" style="background:white;"></div>
+      <div class="footer-flag-stripe" style="background:#EF4135;"></div>
+    </div>
+    <span class="footer-text">PAGE 2</span>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     PAGE 3: PRACTICAL SERVICES & KEY PHRASES (Sofía)
+     ==================================================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-stripe"></div>
+    <div class="page-header-content">
+      <div class="page-section-label">Section 2 · Sofía</div>
+      <div class="page-title">Practical Services &amp; Key Phrases</div>
+      <div class="page-author-tag">Sofía — Practical Services, Emergency Numbers &amp; French Phrases for Travelers</div>
+    </div>
+    <div class="page-flag">
+      <div class="flag-stripe" style="background:#0055A4;"></div>
+      <div class="flag-stripe" style="background:white;border-top:0.5px solid #ccc;border-bottom:0.5px solid #ccc;"></div>
+      <div class="flag-stripe" style="background:#EF4135;"></div>
+    </div>
+  </div>
+
+  <div class="content" style="padding-bottom: 30px;">
+    <div class="two-col">
+
+      <!-- LEFT: Practical Services -->
+      <div>
+        <div class="section-h">Emergency Numbers</div>
+        <p style="font-size:8.5pt;margin-bottom:8px;">France has fast, efficient emergency services available 24/7. All numbers are free from mobile phones.</p>
+
+        <div class="emergency-grid">
+          <div class="emergency-item">
+            <span class="emergency-number">112</span>
+            <span class="emergency-label">General EU Emergency</span>
+          </div>
+          <div class="emergency-item">
+            <span class="emergency-number">15</span>
+            <span class="emergency-label">Medical / Ambulance</span>
+          </div>
+          <div class="emergency-item">
+            <span class="emergency-number">17</span>
+            <span class="emergency-label">Police</span>
+          </div>
+          <div class="emergency-item">
+            <span class="emergency-number">18</span>
+            <span class="emergency-label">Fire Brigade</span>
+          </div>
+          <div class="emergency-item" style="grid-column: span 2;">
+            <span class="emergency-number">114</span>
+            <span class="emergency-label">Hearing-Impaired Emergency (SMS / Video)</span>
+          </div>
+        </div>
+
+        <div class="section-h">Hospitals &amp; Medical Services</div>
+        <p style="font-size:8.5pt;margin-bottom:8px;">France's healthcare system is world-class. Major hospitals are found in all large cities.</p>
+
+        <div class="card">
+          <div class="card-title">Hôpital Pitié-Salpêtrière · Paris</div>
+          <div class="card-text">One of Europe's largest and most prestigious hospitals, covering a wide range of medical specialties.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">Hôpital Européen Georges-Pompidou · Paris</div>
+          <div class="card-text">Modern facility renowned for emergency services and cutting-edge medical technology.</div>
+        </div>
+        <div class="card">
+          <div class="card-title">University Hospital of Strasbourg</div>
+          <div class="card-text">Major academic medical center and research hub serving northeastern France.</div>
+        </div>
+
+        <div class="info-box">
+          <div class="info-box-title">🟢 Pharmacies</div>
+          <p>Look for the illuminated green cross sign. Pharmacies provide basic medications, first aid, and simple medical guidance. Many stay open nights and weekends.</p>
+        </div>
+
+        <div class="section-h">Embassies &amp; Tourism Offices</div>
+
+        <div class="card">
+          <div class="card-title">Mexican Embassy in France</div>
+          <div class="card-text">Offers passport replacement, legal assistance, and emergency consular guidance. Paris also hosts embassies of Spain, USA, Canada, and Brazil. Always note your embassy's address before traveling.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Tourism Offices</div>
+          <div class="card-text"><strong>Paris</strong> — monument info, tourist passes, maps &amp; transport advice.<br>
+          <strong>Nice</strong> — beaches, cultural events &amp; Côte d'Azur excursions.<br>
+          <strong>Lyon</strong> — gastronomy, museums &amp; historic sites.</div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Key Phrases -->
+      <div>
+        <div class="section-h">Basic Greetings</div>
+
+        <table class="phrase-table">
+          <thead>
+            <tr>
+              <th>English</th>
+              <th>French</th>
+              <th>Pronunciation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Hello</td><td class="phrase-fr">Bonjour</td><td>Bon-zhoor</td></tr>
+            <tr><td>Good evening</td><td class="phrase-fr">Bonsoir</td><td>Bon-swahr</td></tr>
+            <tr><td>Goodbye</td><td class="phrase-fr">Au revoir</td><td>Oh rev-wahr</td></tr>
+            <tr><td>Please</td><td class="phrase-fr">S'il vous plaît</td><td>Seel voo pleh</td></tr>
+            <tr><td>Thank you</td><td class="phrase-fr">Merci</td><td>Mair-see</td></tr>
+            <tr><td>You're welcome</td><td class="phrase-fr">De rien</td><td>Deh ryahn</td></tr>
+            <tr><td>Excuse me</td><td class="phrase-fr">Excusez-moi</td><td>Ex-coo-zay mwah</td></tr>
+            <tr><td>Nice to meet you</td><td class="phrase-fr">Enchanté</td><td>Ahn-shahn-tay</td></tr>
+          </tbody>
+        </table>
+
+        <div class="section-h">Useful Traveler Phrases</div>
+
+        <table class="phrase-table">
+          <thead>
+            <tr><th>English</th><th>French</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Do you speak English?</td><td class="phrase-fr">Parlez-vous anglais ?</td></tr>
+            <tr><td>I don't understand</td><td class="phrase-fr">Je ne comprends pas</td></tr>
+            <tr><td>How much does it cost?</td><td class="phrase-fr">Combien ça coûte ?</td></tr>
+            <tr><td>Where is the bathroom?</td><td class="phrase-fr">Où sont les toilettes ?</td></tr>
+            <tr><td>I need help</td><td class="phrase-fr">J'ai besoin d'aide</td></tr>
+            <tr><td>The bill, please</td><td class="phrase-fr">L'addition, s'il vous plaît</td></tr>
+            <tr><td>How do I get to…?</td><td class="phrase-fr">Comment aller à… ?</td></tr>
+            <tr><td>I need a taxi</td><td class="phrase-fr">J'ai besoin d'un taxi</td></tr>
+            <tr><td>A ticket, please</td><td class="phrase-fr">Un billet, s'il vous plaît</td></tr>
+            <tr><td>I am allergic to…</td><td class="phrase-fr">Je suis allergique à…</td></tr>
+          </tbody>
+        </table>
+
+        <div class="section-h">Common French Expressions</div>
+
+        <div class="modism-card">
+          <div class="modism-phrase">Ça va ?</div>
+          <div class="modism-meaning">"How are you?" / "Everything okay?" — respond with <em>Ça va</em> to say you're fine.</div>
+        </div>
+        <div class="modism-card">
+          <div class="modism-phrase">Oh là là!</div>
+          <div class="modism-meaning">An expression of surprise, excitement, or concern — very commonly heard in daily conversation.</div>
+        </div>
+        <div class="modism-card">
+          <div class="modism-phrase">Bon appétit &nbsp;·&nbsp; Merci beaucoup</div>
+          <div class="modism-meaning">"Enjoy your meal" and "Thank you very much" — two phrases that go a long way with locals.</div>
+        </div>
+
+        <div class="tip-box" style="margin-top:10px;">
+          <p><strong>Tip:</strong> Always greet with <em>Bonjour</em> before asking a question — it is considered polite and will earn you a warmer response. Speaking slowly and using basic French words shows respect for the local culture.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-text">FRANCE TRAVEL GUIDE · GROUP 3</span>
+    <div class="footer-flag">
+      <div class="footer-flag-stripe" style="background:#0055A4;"></div>
+      <div class="footer-flag-stripe" style="background:white;"></div>
+      <div class="footer-flag-stripe" style="background:#EF4135;"></div>
+    </div>
+    <span class="footer-text">PAGE 3</span>
+  </div>
+</div>
+
+
+<!-- ====================================================
+     PAGE 4: LOGISTICS & TRANSPORT (Aylin) +
+             MAPS, PLANS & USEFUL TIPS (Dalia)
+     ==================================================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-stripe"></div>
+    <div class="page-header-content">
+      <div class="page-section-label">Section 3 &amp; 4 · Aylin &amp; Dalia</div>
+      <div class="page-title">Logistics, Transport &amp; Useful Tips</div>
+      <div class="page-author-tag">Aylin — Logistics &amp; Transportation &nbsp;|&nbsp; Dalia — Maps, Plans &amp; Travel Tips</div>
+    </div>
+    <div class="page-flag">
+      <div class="flag-stripe" style="background:#0055A4;"></div>
+      <div class="flag-stripe" style="background:white;border-top:0.5px solid #ccc;border-bottom:0.5px solid #ccc;"></div>
+      <div class="flag-stripe" style="background:#EF4135;"></div>
+    </div>
+  </div>
+
+  <div class="content" style="padding-bottom:30px;">
+    <div class="two-col">
+
+      <!-- LEFT: Transport (Aylin) -->
+      <div>
+        <div class="section-h">Getting to France</div>
+
+        <div class="sub-h">✈ Major International Airports</div>
+
+        <div class="card">
+          <div class="card-title">Charles de Gaulle Airport (CDG)</div>
+          <div class="card-text">France's largest airport, ~25 km from Paris. Receives flights from the Americas, Europe, Asia, and Africa. Direct train (RER B), bus, and taxi connections to downtown Paris.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">Orly Airport (ORY)</div>
+          <div class="card-text">Main airport for domestic and European flights, south of Paris. Connected to the metro, trains, and city buses.</div>
+        </div>
+
+        <div class="section-h">TGV High-Speed Trains</div>
+        <p style="font-size:8.5pt;margin-bottom:8px;">The <em>Train à Grande Vitesse</em> reaches up to 320 km/h and connects all major cities. It features Wi-Fi, power outlets, and an onboard café.</p>
+
+        <table class="transport-table">
+          <thead>
+            <tr>
+              <th>Route</th>
+              <th>Duration</th>
+              <th>Price (approx.)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Paris → Lyon</td>
+              <td>2 hrs</td>
+              <td>€30–€120</td>
+            </tr>
+            <tr>
+              <td>Paris → Marseille</td>
+              <td>3 hrs</td>
+              <td>€40–€150</td>
+            </tr>
+            <tr>
+              <td>Paris → Toulouse</td>
+              <td>4–5 hrs</td>
+              <td>€40–€90</td>
+            </tr>
+            <tr>
+              <td>Paris → Strasbourg</td>
+              <td>1 hr 45 min</td>
+              <td>From €47</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <p style="font-size:8pt;color:var(--muted);margin-bottom:10px;">Trains run daily 5:00 AM–11:00 PM. Peak hours: 7–9 AM and 5–7 PM. Book in advance for the best fares.</p>
+
+        <div class="section-h">Paris Metro &amp; Urban Transport</div>
+
+        <div class="info-box">
+          <div class="info-box-title">🚇 Paris Metro</div>
+          <p>16 lines · 300+ stations · Serves virtually every major attraction. Open daily 5:30 AM–1:00 AM (2:15 AM Fri &amp; Sat).</p>
+        </div>
+
+        <table class="transport-table" style="margin-top:6px;">
+          <thead>
+            <tr><th>Ticket Type</th><th>Price</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Single ride</td><td>€2.00–€2.50</td></tr>
+            <tr><td>Day pass</td><td>€8–€15</td></tr>
+            <tr><td>Weekly pass</td><td>€30</td></tr>
+          </tbody>
+        </table>
+
+        <div class="sub-h">🚌 Buses &amp; Night Service</div>
+        <p style="font-size:8.5pt;">Buses run 6:30 AM–8:30 PM and are cheaper than trains. Paris has a dedicated night bus network called <strong>Noctilien</strong> for late-night travel.</p>
+
+        <div class="sub-h">🚕 Taxis</div>
+        <p style="font-size:8.5pt;">Comfortable but more expensive. Minimum fare: <span class="fare-badge">€6–€8</span> Short city trips: <span class="fare-badge">€10–€20</span></p>
+      </div>
+
+      <!-- RIGHT: Maps & Tips (Dalia) -->
+      <div>
+        <div class="section-h">Key Cities Map Overview</div>
+
+        <!-- Simple schematic map of France -->
+        <div style="background:#EDF2F9; border:1px solid #BDD0E8; padding:14px; margin-bottom:12px;">
+          <svg viewBox="0 0 240 220" width="100%" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+            <!-- France outline simplified -->
+            <polygon points="70,10 170,10 210,50 220,110 200,170 150,210 80,210 30,160 20,90 50,30"
+              fill="#FAFDF5" stroke="#0055A4" stroke-width="1.5"/>
+            <!-- City dots -->
+            <circle cx="118" cy="62" r="5" fill="#8B1A1A"/>
+            <text x="125" y="65" font-size="9" font-family="sans-serif" fill="#0D1B2A" font-weight="bold">Paris</text>
+            <circle cx="138" cy="128" r="4" fill="#0055A4"/>
+            <text x="145" y="131" font-size="8" font-family="sans-serif" fill="#0D1B2A">Lyon</text>
+            <circle cx="140" cy="170" r="4" fill="#0055A4"/>
+            <text x="147" y="173" font-size="8" font-family="sans-serif" fill="#0D1B2A">Marseille</text>
+            <circle cx="64" cy="168" r="4" fill="#1B6B3A"/>
+            <text x="40" y="171" font-size="8" font-family="sans-serif" fill="#0D1B2A">Bordeaux</text>
+            <circle cx="195" cy="70" r="4" fill="#7A1E7A"/>
+            <text x="175" y="63" font-size="8" font-family="sans-serif" fill="#0D1B2A">Strasbourg</text>
+            <circle cx="155" cy="185" r="4" fill="#C9521A"/>
+            <text x="158" y="194" font-size="7.5" font-family="sans-serif" fill="#0D1B2A">Nice</text>
+            <!-- River Seine simplified -->
+            <path d="M80,62 Q100,75 118,62" stroke="#7EC8D8" stroke-width="1.5" fill="none"/>
+            <!-- Label -->
+            <text x="10" y="220" font-size="7" font-family="sans-serif" fill="#888">© France Travel Guide — Group 3</text>
+          </svg>
+        </div>
+
+        <div class="section-h">Accommodation in France</div>
+
+        <div class="hotel-card">
+          <div class="hotel-stars">★★★★★</div>
+          <div class="hotel-name">Hôtel Ritz Paris</div>
+          <p style="font-size:8pt;color:var(--muted);margin-top:3px;">Place Vendôme, Paris. Iconic luxury with classic décor; host to artists, writers &amp; celebrities since 1898.</p>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-stars">★★★★★</div>
+          <div class="hotel-name">Le Meurice</div>
+          <p style="font-size:8pt;color:var(--muted);margin-top:3px;">Near the Louvre. Historic French elegance, haute cuisine restaurant &amp; views of the Tuileries Gardens.</p>
+        </div>
+
+        <div class="hotel-card">
+          <div class="hotel-stars">★★★</div>
+          <div class="hotel-name">ibis Paris Tour Eiffel</div>
+          <p style="font-size:8pt;color:var(--muted);margin-top:3px;">Affordable &amp; popular. Comfortable rooms near the Eiffel Tower at moderate prices.</p>
+        </div>
+
+        <div class="section-h" style="margin-top:14px;">Essential Travel Tips</div>
+
+        <div class="tips-grid">
+          <div class="tip-item">
+            <div class="tip-item-title">📄 Documents</div>
+            Keep digital copies of your passport &amp; important documents in cloud storage.
+          </div>
+          <div class="tip-item">
+            <div class="tip-item-title">🌐 Connectivity</div>
+            Get a local SIM or international data plan. Maps &amp; translators are essential daily tools.
+          </div>
+          <div class="tip-item">
+            <div class="tip-item-title">💊 Health Insurance</div>
+            Always carry international medical insurance. Confirm coverage before departure.
+          </div>
+          <div class="tip-item">
+            <div class="tip-item-title">🗣 Language</div>
+            Learn a few French phrases. Locals genuinely appreciate the effort and respond more warmly.
+          </div>
+          <div class="tip-item">
+            <div class="tip-item-title">🎟 Tourist Passes</div>
+            Visit tourism offices for discount passes covering museums, transport &amp; attractions.
+          </div>
+          <div class="tip-item">
+            <div class="tip-item-title">☎ Embassy Contact</div>
+            Note your embassy's address &amp; phone before travel in case of document loss or emergency.
+          </div>
+        </div>
+
+        <div class="tip-box" style="margin-top:12px;">
+          <p><strong>Dalia's Top Tip:</strong> Download offline maps of every city you'll visit before leaving home. Wi-Fi can be unreliable, and having offline access to maps, museum hours, and metro lines will save you time and stress every single day.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-text">FRANCE TRAVEL GUIDE · GROUP 3</span>
+    <div class="footer-flag">
+      <div class="footer-flag-stripe" style="background:#0055A4;"></div>
+      <div class="footer-flag-stripe" style="background:white;"></div>
+      <div class="footer-flag-stripe" style="background:#EF4135;"></div>
+    </div>
+    <span class="footer-text">PAGE 4</span>
+  </div>
+</div>
+
+
+
+<!-- ====================================================
+     PAGE 5: GASTRONOMY, CULTURE & CONCLUSION
+     ==================================================== -->
+<div class="page">
+  <div class="page-header">
+    <div class="page-header-stripe"></div>
+    <div class="page-header-content">
+      <div class="page-section-label">Section 5 · All Authors</div>
+      <div class="page-title">Gastronomy, Culture &amp; Traveler's Conclusion</div>
+      <div class="page-author-tag">Romina · Aylin · Sofía · Dalia — Group 3</div>
+    </div>
+    <div class="page-flag">
+      <div class="flag-stripe" style="background:#0055A4;"></div>
+      <div class="flag-stripe" style="background:white;border-top:0.5px solid #ccc;border-bottom:0.5px solid #ccc;"></div>
+      <div class="flag-stripe" style="background:#EF4135;"></div>
+    </div>
+  </div>
+
+  <div class="content" style="padding-bottom:30px;">
+    <div class="two-col">
+
+      <!-- LEFT: Gastronomy & Food Culture -->
+      <div>
+        <div class="section-h">French Gastronomy</div>
+        <p style="font-size:8.5pt;margin-bottom:10px;">French cuisine is recognized by UNESCO as an Intangible Cultural Heritage of Humanity. Meals in France are not just food — they are a social ritual, a celebration of seasons, and an art form passed down through generations.</p>
+
+        <div class="sub-h">🥐 Iconic French Foods</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px;">
+          <div style="background:linear-gradient(135deg,#FDF8EC,#FAF0D8);border:1px solid #D4C4A0;border-top:3px solid #C9A84C;padding:10px;border-radius:0 0 3px 3px;">
+            <div style="font-family:'Playfair Display',serif;font-size:10pt;font-weight:700;color:#0D1B2A;margin-bottom:4px;">Croissant &amp; Baguette</div>
+            <p style="font-size:8pt;color:#5a5a5a;margin:0;">The buttery croissant and the long, crisp baguette are daily staples. A fresh baguette from the local <em>boulangerie</em> is a cherished morning ritual.</p>
+          </div>
+          <div style="background:linear-gradient(135deg,#F0F4FA,#E8EDF8);border:1px solid #BDD0E8;border-top:3px solid #0055A4;padding:10px;border-radius:0 0 3px 3px;">
+            <div style="font-family:'Playfair Display',serif;font-size:10pt;font-weight:700;color:#0D1B2A;margin-bottom:4px;">Cheese &amp; Wine</div>
+            <p style="font-size:8pt;color:#5a5a5a;margin:0;">France produces over 1,200 types of cheese. Paired with world-famous wines from Bordeaux, Burgundy, or Champagne, this combination defines French <em>art de vivre</em>.</p>
+          </div>
+          <div style="background:linear-gradient(135deg,#F5EEF8,#EDE0F0);border:1px solid #C8A0D8;border-top:3px solid #8B30A0;padding:10px;border-radius:0 0 3px 3px;">
+            <div style="font-family:'Playfair Display',serif;font-size:10pt;font-weight:700;color:#0D1B2A;margin-bottom:4px;">Coq au Vin &amp; Ratatouille</div>
+            <p style="font-size:8pt;color:#5a5a5a;margin:0;">Slow-cooked chicken in red wine and Provence's famous vegetable stew are iconic dishes that showcase regional French cuisine at its finest.</p>
+          </div>
+          <div style="background:linear-gradient(135deg,#F0F8F0,#E0F0E0);border:1px solid #90C890;border-top:3px solid #2D7A4F;padding:10px;border-radius:0 0 3px 3px;">
+            <div style="font-family:'Playfair Display',serif;font-size:10pt;font-weight:700;color:#0D1B2A;margin-bottom:4px;">Macarons &amp; Crème Brûlée</div>
+            <p style="font-size:8pt;color:#5a5a5a;margin:0;">Delicate almond cookies in every color, and the legendary custard with a caramelized sugar crust — French pastry and dessert culture is unrivaled worldwide.</p>
+          </div>
+        </div>
+
+        <div class="section-h">Traditional Restaurants</div>
+
+        <div class="card">
+          <div class="card-title">🍽 Le Procope · Paris (est. 1686)</div>
+          <div class="card-text">The oldest café-restaurant in Paris, frequented by Voltaire and Napoleon. Famous for authentic French dishes in a historic literary atmosphere on the Left Bank.</div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">🍽 La Mère Brazier · Lyon</div>
+          <div class="card-text">A legendary institution in France's gastronomic capital. Specializes in classic Lyonnaise recipes using the finest regional ingredients. Lyon's cuisine is considered by many chefs to be France's finest.</div>
+        </div>
+
+        <div class="info-box" style="margin-top:10px;">
+          <div class="info-box-title">🍷 Dining Etiquette</div>
+          <p>In France, meals are unhurried. It is common to spend two hours at dinner. Always greet the staff with <em>Bonjour</em>, wait to be seated, and remember that asking for the check (<em>l'addition</em>) is done discreetly. Tipping is appreciated but not required — service is included by law.</p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Culture, Seasons & Conclusion -->
+      <div>
+        <div class="section-h">French Arts &amp; Culture</div>
+        <p style="font-size:8.5pt;margin-bottom:10px;">France has shaped global culture for centuries — from the Impressionist movement in painting to the Nouvelle Vague in cinema and haute couture in fashion.</p>
+
+        <div class="sub-h">🎨 Art &amp; Literature</div>
+        <ul class="styled" style="margin-bottom:10px;">
+          <li><strong>Impressionism</strong> was born in France with Monet, Renoir, and Degas — now housed in the Musée d'Orsay.</li>
+          <li><strong>French Literature</strong> gave the world Victor Hugo (<em>Les Misérables</em>), Jules Verne, and Albert Camus, winner of the Nobel Prize in Literature.</li>
+          <li><strong>French Cinema</strong> (the Lumière Brothers invented film in Lyon, 1895) and directors like Jean-Luc Godard revolutionized storytelling worldwide.</li>
+        </ul>
+
+        <div class="sub-h">👗 Fashion Capital of the World</div>
+        <p style="font-size:8.5pt;margin-bottom:10px;">Paris hosts Fashion Week twice yearly, drawing designers and editors from every corner of the world. Houses like Chanel, Dior, Louis Vuitton, and Hermès were born here — making France synonymous with elegance and luxury.</p>
+
+        <div class="section-h">Best Time to Visit</div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px;">
+          <div style="background:#FFF8E8;border-left:3px solid #F0B020;padding:8px 10px;">
+            <div style="font-weight:700;font-size:8.5pt;color:#7A5A0A;margin-bottom:3px;">🌸 Spring (Apr–Jun)</div>
+            <p style="font-size:8pt;margin:0;color:#5a5a5a;">Mild weather, blooming gardens, fewer crowds. Ideal for Paris, Loire Valley, and Provence. The French Open tennis tournament takes place in late May.</p>
+          </div>
+          <div style="background:#E8F4FF;border-left:3px solid #0055A4;padding:8px 10px;">
+            <div style="font-weight:700;font-size:8.5pt;color:#0D3A6B;margin-bottom:3px;">☀ Summer (Jul–Aug)</div>
+            <p style="font-size:8pt;margin:0;color:#5a5a5a;">Peak season — warm, vibrant, and festive. Bastille Day (July 14th) features spectacular fireworks. Expect larger crowds at major attractions.</p>
+          </div>
+          <div style="background:#FFF0E8;border-left:3px solid #C84020;padding:8px 10px;">
+            <div style="font-weight:700;font-size:8.5pt;color:#8B3010;margin-bottom:3px;">🍂 Autumn (Sep–Nov)</div>
+            <p style="font-size:8pt;margin:0;color:#5a5a5a;">Harvest season in wine regions. Cooler temperatures and golden landscapes make it perfect for Alsace, Burgundy, and Dordogne.</p>
+          </div>
+          <div style="background:#EEF2F8;border-left:3px solid #4A5A8A;padding:8px 10px;">
+            <div style="font-weight:700;font-size:8.5pt;color:#2A3A6A;margin-bottom:3px;">❄ Winter (Dec–Feb)</div>
+            <p style="font-size:8pt;margin:0;color:#5a5a5a;">Christmas markets in Alsace and the Alps ski resorts are magical. Paris is less crowded and museum queues are shorter — a hidden gem for culture lovers.</p>
+          </div>
+        </div>
+
+        <!-- Decorative conclusion box -->
+        <div style="background:linear-gradient(135deg,#0D1B2A,#1B3A6B);padding:16px;color:white;position:relative;overflow:hidden;margin-top:4px;">
+          <div style="position:absolute;right:-10px;top:-10px;font-size:70px;opacity:0.06;line-height:1;">🗼</div>
+          <div style="font-family:'Playfair Display',serif;font-size:11pt;font-style:italic;color:#C9A84C;margin-bottom:8px;">"La vie est belle."</div>
+          <p style="font-size:8.5pt;color:rgba(255,255,255,0.85);margin-bottom:8px;">France is more than a destination — it is an experience that engages all the senses. From the grandeur of Versailles to a quiet café in Montmartre, every corner of this country holds a story worth discovering.</p>
+          <p style="font-size:8.5pt;color:rgba(255,255,255,0.85);margin-bottom:10px;">We hope this guide helps you travel with confidence, curiosity, and the knowledge to make the most of every moment in France.</p>
+          <div style="border-top:1px solid rgba(201,168,76,0.3);padding-top:10px;margin-top:6px;">
+            <div style="font-size:7.5pt;color:#C9A84C;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">Written by</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+              <div style="font-size:8pt;color:white;"><span style="color:#C9A84C;">◆</span> Romina — Historical Information</div>
+              <div style="font-size:8pt;color:white;"><span style="color:#C9A84C;">◆</span> Aylin — Places &amp; Logistics</div>
+              <div style="font-size:8pt;color:white;"><span style="color:#C9A84C;">◆</span> Sofía — Practical Services</div>
+              <div style="font-size:8pt;color:white;"><span style="color:#C9A84C;">◆</span> Dalia — Maps &amp; Tips</div>
+            </div>
+            <div style="font-size:7.5pt;color:rgba(255,255,255,0.4);letter-spacing:1px;margin-top:8px;text-transform:uppercase;">Group 3 · English Travel Guide Project</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <span class="footer-text">FRANCE TRAVEL GUIDE · GROUP 3</span>
+    <div class="footer-flag">
+      <div class="footer-flag-stripe" style="background:#0055A4;"></div>
+      <div class="footer-flag-stripe" style="background:white;"></div>
+      <div class="footer-flag-stripe" style="background:#EF4135;"></div>
+    </div>
+    <span class="footer-text">PAGE 5</span>
+  </div>
+</div>
+
+</body>
+</html>
